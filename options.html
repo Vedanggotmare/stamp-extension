@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Stamp — Settings</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; background: #101116; color: #eaeaf0;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    display: flex; justify-content: center; padding: 48px 20px;
+  }
+  .card {
+    width: min(540px, 100%); background: #181a21;
+    border: 1px solid rgba(255,255,255,0.08); border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.5); padding: 28px 28px 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .brand h1 { font-size: 20px; margin: 0; letter-spacing: .3px; }
+  .brand .dot { font-size: 22px; }
+  .sub { color: #8b8b97; font-size: 13px; margin: 0 0 22px; }
+  .field { margin-bottom: 22px; }
+  label.lbl { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 7px; }
+  .hint { font-size: 12px; color: #82828e; margin-top: 7px; line-height: 1.45; }
+  input[type=text] {
+    width: 100%; box-sizing: border-box; background: #0e0f14; color: #fff;
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+    padding: 11px 12px; font-size: 14px; font-family: ui-monospace, monospace;
+  }
+  input[type=text]:focus { outline: none; border-color: #ffce4d; }
+  .path { font-family: ui-monospace, monospace; color: #ffce4d; }
+  .toggle { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+  .toggle input { width: 18px; height: 18px; accent-color: #ffce4d; }
+  .toggle span { font-size: 14px; font-weight: 600; }
+  .styles { display: flex; gap: 9px; }
+  .styles label {
+    flex: 1; text-align: center; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px; padding: 10px; font-size: 13px; font-weight: 600;
+    cursor: pointer; color: #cfcfd8;
+  }
+  .styles input { display: none; }
+  .styles input:checked + span { color: #1b1b1b; }
+  .styles label:has(input:checked) { background: #ffce4d; border-color: #ffce4d; }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+  button.save {
+    background: linear-gradient(180deg,#ffe08a,#ffce4d); color: #241c00;
+    border: none; border-radius: 11px; padding: 12px 20px; font-size: 14px;
+    font-weight: 700; cursor: pointer;
+  }
+  button.save:hover { filter: brightness(1.05); }
+  .ok { color: #7be38a; font-size: 13px; font-weight: 600; opacity: 0; transition: opacity .2s; }
+  .ok.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand"><span class="dot">📮</span><h1>Stamp</h1></div>
+    <p class="sub">Settings for your postage-stamp screenshots.</p>
+
+    <div class="field">
+      <label class="lbl" for="subfolder">Save folder</label>
+      <input type="text" id="subfolder" placeholder="stamps" spellcheck="false" />
+      <div class="hint">
+        Stamps are saved here, inside your browser's <b>Downloads</b> folder —
+        full path: <span class="path" id="preview">Downloads / stamps</span>.<br />
+        You can nest folders with a slash, e.g. <span class="path">personal/stamps</span>.
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl">Denomination (price)</label>
+      <label class="toggle"><input type="checkbox" id="showPrice" /><span>Show a random price/face value on stamps</span></label>
+      <div class="hint">This is the default — you can still flip it per-capture in the preview.</div>
+    </div>
+
+    <div class="field">
+      <label class="lbl">Default style</label>
+      <div class="styles">
+        <label><input type="radio" name="style" value="vintage" /><span>Vintage postage</span></label>
+        <label><input type="radio" name="style" value="modern" /><span>Clean modern</span></label>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="save" id="save">Save settings</button>
+      <span class="ok" id="ok">✓ Saved</span>
+    </div>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
